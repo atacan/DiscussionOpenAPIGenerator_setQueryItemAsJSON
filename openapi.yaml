@@ -1,0 +1,28 @@
+openapi: '3.1.0'
+info:
+  title: My API
+  version: '1.0.0'
+paths:
+  /items:
+    get:
+      operationId: listItems
+      summary: List items
+      parameters:
+        - name: metadata
+          in: query
+          required: false
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Metadata
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
